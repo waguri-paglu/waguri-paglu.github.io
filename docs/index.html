@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yash Daive (waguri-paglu) — AI Prompting, Python Automation &amp; Telegram Bots</title>
+  <link rel="icon" type="image/png" href="https://github.com/waguri-paglu.png" />
   <meta name="description" content="Developer portfolio &amp; tech blog of Yash Daive (waguri-paglu) — AI Prompt Engineering, Python Automation Scripts, Telegram Bots, and Android Root Tooling." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -210,12 +211,12 @@
       to { visibility: hidden; }
     }
 
-    /* Pulse Ring */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Pulse Ring */
     @keyframes pingSlow {
       0% { transform: scale(1); opacity: 0.75; }
       100% { transform: scale(2.2); opacity: 0; }
@@ -274,8 +275,8 @@
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/75 dark:bg-[#070912]/75 border-b border-slate-200/70 dark:border-slate-800/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-400 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
-          YD
+        <div class="w-9 h-9 rounded-xl p-[2px] bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-400 shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform overflow-hidden">
+          <img src="https://github.com/waguri-paglu.png" alt="Yash Daive" class="w-full h-full rounded-[10px] object-cover bg-slate-900" loading="eager" />
         </div>
         <div class="leading-tight">
           <div class="font-display font-bold text-sm sm:text-base tracking-tight">Yash Daive</div>
@@ -376,7 +377,7 @@
               </div>
               <div class="glass-card rounded-2xl p-3.5 text-center">
                 <div class="font-display text-2xl sm:text-3xl font-bold text-purple-500 dark:text-purple-400">
-                  <span class="counter" data-target="8">0</span>
+                  <span class="counter" data-target="10">0</span>
                 </div>
                 <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Featured Builds</div>
               </div>
@@ -498,20 +499,20 @@
       </div>
     </section>
 
-    <!-- FEATURED PUBLIC PROJECTS -->
+    <!-- FEATURED PROJECTS -->
     <section id="projects" class="py-16 sm:py-24 relative">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div class="text-xs font-mono uppercase tracking-widest text-sky-500 mb-2">Shipped on GitHub</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Featured Public Projects</h2>
+            <div class="text-xs font-mono uppercase tracking-widest text-sky-500 mb-2">Shipped &amp; Live</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Featured Projects</h2>
           </div>
 
           <!-- Filter Pills -->
           <div id="project-filters" class="flex flex-wrap gap-2">
-            <button type="button" data-filter="all" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-md shadow-sky-500/25 transition-all">All (8)</button>
+            <button type="button" data-filter="all" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-md shadow-sky-500/25 transition-all">All (10)</button>
             <button type="button" data-filter="android" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Android &amp; Root</button>
-            <button type="button" data-filter="automation" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Python &amp; Linux</button>
+            <button type="button" data-filter="automation" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Python &amp; Bots</button>
             <button type="button" data-filter="web" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Web &amp; Releases</button>
           </div>
         </div>
@@ -765,8 +766,37 @@
   </div>
 
   <script>
-    // ============== DATA (VERIFIED FROM GITHUB) ==============
+    // ============== DATA (VERIFIED FROM GITHUB & USER) ==============
     const PROJECTS = [
+      {
+        id: 'auto-niche-engine',
+        name: 'auto-niche-engine',
+        category: 'web',
+        isPrivate: true,
+        stars: 1,
+        stack: ['HTML5', 'CSS3', 'JavaScript', 'Cloudflare Pages'],
+        summary: 'Dual-site automated static publishing engine powering GGUF Radar (AI & GGUF model tracker) and Gujarati Sarkari Alerts (bilingual portal with live search & dark/light mode).',
+        liveLinks: [
+          { label: 'GGUF Radar', url: 'https://gguf-radar.pages.dev' },
+          { label: 'Gujarati Sarkari', url: 'https://gujarati-sarkari.pages.dev' }
+        ],
+        accent: 'from-fuchsia-500 to-sky-500',
+        icon: 'rocket'
+      },
+      {
+        id: 'waguri-mirror-bot',
+        name: 'Waguri Mirror Bot',
+        category: 'automation',
+        isLiveBot: true,
+        stars: 0,
+        stack: ['Python', 'Telegram Bot API', 'Automation'],
+        summary: 'Live Telegram mirror & utility bot (@waguri_paglu_mirror_bot) built for fast, automated link mirroring and file handling straight inside Telegram.',
+        liveLinks: [
+          { label: '@waguri_paglu_mirror_bot', url: 'https://t.me/waguri_paglu_mirror_bot' }
+        ],
+        accent: 'from-sky-400 to-cyan-500',
+        icon: 'bot'
+      },
       {
         id: 'arrowroot',
         name: 'ArrowRoot',
@@ -861,7 +891,7 @@
       'Python', 'Kotlin', 'C', 'C++', 'Java', 'JavaScript', 'HTML5', 'CSS3', 'Shell / Bash', 'SQL', 'CMake'
     ];
     const TECH_ROW_2 = [
-      'Prompt Engineering', 'Google Gemini', 'Telegram Bot API', 'Jetpack Compose', 'Material 3', 'Android SDK', 'Magisk / KernelSU', 'SQLite', 'Firebase', 'GitHub Actions', 'GitHub Pages'
+      'Prompt Engineering', 'Google Gemini', 'Telegram Bot API', 'Jetpack Compose', 'Material 3', 'Android SDK', 'Magisk / KernelSU', 'SQLite', 'Firebase', 'Cloudflare Pages', 'GitHub Actions', 'GitHub Pages'
     ];
 
     const TERMINAL_SNIPPETS = {
@@ -1211,14 +1241,15 @@ ioctl(fd, UI_SET_RELBIT, REL_Y);`
                 <i data-lucide="${p.icon}" class="w-5 h-5"></i>
               </div>
               <div class="flex items-center gap-2">
+                ${p.isPrivate ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 text-[11px] font-mono font-semibold"><i data-lucide="lock" class="w-3 h-3"></i>Private</span>` : ''}
+                ${p.isLiveBot ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-mono font-semibold"><i data-lucide="radio" class="w-3 h-3"></i>Live Bot</span>` : ''}
                 ${p.stars > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[11px] font-mono font-semibold"><i data-lucide="star" class="w-3 h-3"></i>${p.stars}</span>` : ''}
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.name} on GitHub" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:border-sky-500 hover:text-sky-400 transition-colors">
-                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                </a>
+                ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.name} on GitHub" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:border-sky-500 hover:text-sky-400 transition-colors"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>` : ''}
               </div>
             </div>
             <h3 class="font-display font-bold text-lg mb-2 group-hover:text-sky-400 transition-colors">${p.name}</h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.summary}</p>
+            ${p.liveLinks ? `<div class="mt-3.5 flex flex-wrap gap-2">${p.liveLinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-500 hover:text-white text-[11px] font-semibold transition-colors"><i data-lucide="external-link" class="w-3 h-3"></i>${l.label}</a>`).join('')}</div>` : ''}
           </div>
           <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 flex flex-wrap gap-1.5">
             ${p.stack.map(s => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-200/70 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">${s}</span>`).join('')}
