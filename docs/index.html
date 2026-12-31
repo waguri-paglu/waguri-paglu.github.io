@@ -1,1 +1,1518 @@
-hello
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Daive (waguri-paglu) — AI Prompting, Python Automation &amp; Telegram Bots</title>
+  <meta name="description" content="Developer portfolio &amp; tech blog of Yash Daive (waguri-paglu) — AI Prompt Engineering, Python Automation Scripts, Telegram Bots, and Android Root Tooling." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-base: #070912;
+      --bg-elevated: rgba(15, 20, 36, 0.72);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --accent-1: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #10b981;
+    }
+
+    html:not(.dark) {
+      --bg-base: #f8fafc;
+      --bg-elevated: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #10b981);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    /* Animated Aurora Orbs */
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.28;
+      pointer-events: none;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      animation-duration: 21s;
+      animation-delay: -5s;
+    }
+    .aurora-orb-3 {
+      animation-duration: 18s;
+      animation-delay: -9s;
+    }
+    html:not(.dark) .aurora-orb {
+      opacity: 0.16;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -28px) scale(1.12); }
+      100% { transform: translate(-25px, 24px) scale(0.95); }
+    }
+
+    /* Gradient Text Shimmer */
+    .gradient-text {
+      background: linear-gradient(120deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #34d399 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Glass Cards & Mouse Spotlight */
+    .glass-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.15), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 20px 45px -18px rgba(56, 189, 248, 0.22);
+    }
+
+    /* Primary Animated Border Button */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s ease;
+    }
+    .btn-glow:hover::after {
+      left: 140%;
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(4px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Infinite Dual-Row Tech Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0.85rem;
+      width: max-content;
+      animation: marqueeLeft 28s linear infinite;
+    }
+    .marquee-track.reverse {
+      animation: marqueeRight 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Typewriter Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #38bdf8;
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: blink 0.9s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    /* Pulse Ring */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pingSlow {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pingSlow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle grid background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .marquee-track, .gradient-text, .pulse-ring {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-65 dark:opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/75 dark:bg-[#070912]/75 border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-400 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+          YD
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sm sm:text-base tracking-tight">Yash Daive</div>
+          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">@waguri-paglu</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#services" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors">Services</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+        <a href="#stack" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors">Stack</a>
+        <a href="#blog" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors">Blog</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-400 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs sm:text-sm font-semibold btn-glow">
+          <span>Hire Me</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070912]/95 px-4 py-3 space-y-1">
+      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Services</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+      <a href="#stack" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Stack</a>
+      <a href="#blog" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Blog</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-sky-500">Contact / Hire Me</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-grid-pattern pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="aurora-orb w-80 h-80 bg-sky-500 -top-20 -left-20"></div>
+      <div class="aurora-orb aurora-orb-2 w-96 h-96 bg-purple-600 top-10 right-0"></div>
+      <div class="aurora-orb aurora-orb-3 w-72 h-72 bg-emerald-500 bottom-0 left-1/3"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Hero Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span>Available for freelance &amp; custom software builds</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+                I engineer <span class="gradient-text">smart automation</span> &amp; high-craft software.
+              </h1>
+              <div class="text-lg sm:text-xl font-mono text-slate-600 dark:text-slate-300 h-8 flex items-center">
+                <span class="text-sky-500 mr-2">&gt;</span>
+                <span id="typewriter-text">AI Prompt Engineer</span>
+                <span class="cursor-blink" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+              I'm <strong class="text-slate-900 dark:text-white font-semibold">Yash Daive</strong> (<span class="font-mono text-sky-500">waguri-paglu</span>). I design structured AI prompting pipelines, ship Python automation scripts and Telegram bots, and build native Android &amp; root-level utilities.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white font-semibold text-sm btn-glow">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Start a Project</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-card font-semibold text-sm hover:text-sky-400">
+                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                <span>Explore Projects</span>
+              </a>
+              <a href="https://github.com/waguri-paglu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass-card font-medium text-sm hover:text-sky-400">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <!-- Animated Stats Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-lg">
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-sky-500 dark:text-sky-400">
+                  <span class="counter" data-target="10">0</span>+
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Public Repos</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-purple-500 dark:text-purple-400">
+                  <span class="counter" data-target="8">0</span>
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Featured Builds</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-500 dark:text-emerald-400">
+                  <span class="counter" data-target="4">0</span>
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Core Domains</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Interactive Terminal -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-sky-950/30 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-100/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                </div>
+                <div class="flex items-center gap-1 text-[11px] font-mono">
+                  <button type="button" data-tab="prompt" class="term-tab px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-600 dark:text-sky-300 font-semibold transition-colors">prompt.json</button>
+                  <button type="button" data-tab="python" class="term-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">bot.py</button>
+                  <button type="button" data-tab="android" class="term-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">uinput.c</button>
+                </div>
+              </div>
+              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed bg-[#0b1020] text-slate-200 min-h-[290px] flex flex-col justify-between">
+                <pre id="terminal-code" class="whitespace-pre-wrap break-words overflow-x-auto"></pre>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                  <span id="terminal-status" class="flex items-center gap-1.5 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    pipeline ready · 0 errors
+                  </span>
+                  <button id="copy-terminal-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / WHAT I BUILD -->
+    <section id="services" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal max-w-2xl mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-500 mb-2">Core Capabilities</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">What I Build For Clients &amp; Communities</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+            From zero-fluff AI prompt engineering to custom bots, automation scripts, and system-level Android tools.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="reveal tilt-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center mb-4">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">AI Prompt Engineering</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Structured system prompts, deterministic JSON schemas, and multi-step LLM pipelines tuned for accuracy and low token waste.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-sky-500">
+              Gemini · OpenAI · Structured JSON
+            </div>
+          </div>
+
+          <div class="reveal tilt-card glass-card rounded-2xl p-6 flex flex-col justify-between" style="transition-delay: 80ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center mb-4">
+                <i data-lucide="workflow" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Python Automation</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Fast, maintainable scripts for REST API orchestration, web scraping, batch file pipelines, and automated static publishing.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-purple-400">
+              Python · CLI · GitHub Actions
+            </div>
+          </div>
+
+          <div class="reveal tilt-card glass-card rounded-2xl p-6 flex flex-col justify-between" style="transition-delay: 160ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-4">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Telegram Bots</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Utility-first Telegram bots with inline menus, media processors, instant alerts, and backend webhook integrations.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-cyan-400">
+              Bot API · Async · Real-Time Alerts
+            </div>
+          </div>
+
+          <div class="reveal tilt-card glass-card rounded-2xl p-6 flex flex-col justify-between" style="transition-delay: 240ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Android &amp; Web Apps</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Native Kotlin &amp; Jetpack Compose apps, Magisk/KernelSU root utilities, and responsive web interfaces hosted cleanly.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-emerald-400">
+              Kotlin · C · Compose · HTML/JS
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PUBLIC PROJECTS -->
+    <section id="projects" class="py-16 sm:py-24 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-widest text-sky-500 mb-2">Shipped on GitHub</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Featured Public Projects</h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-md shadow-sky-500/25 transition-all">All (8)</button>
+            <button type="button" data-filter="android" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Android &amp; Root</button>
+            <button type="button" data-filter="automation" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Python &amp; Linux</button>
+            <button type="button" data-filter="web" class="proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all">Web &amp; Releases</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- TECH STACK MARQUEE -->
+    <section id="stack" class="py-16 sm:py-20 border-y border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-8 reveal">
+        <div class="text-xs font-mono uppercase tracking-widest text-purple-500 mb-2">Languages &amp; Frameworks</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Tools I Reach For Daily</h2>
+      </div>
+
+      <div class="space-y-3.5">
+        <div class="marquee-wrap">
+          <div class="marquee-track" id="marquee-row-1"></div>
+        </div>
+        <div class="marquee-wrap">
+          <div class="marquee-track reverse" id="marquee-row-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOGGER-STYLE DEV BLOG SECTION -->
+    <section id="blog" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-widest text-emerald-500 mb-2">Dev Journal &amp; Notes</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Latest Articles &amp; Build Logs</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base max-w-xl">
+              Deep dives on prompt engineering, Python automation patterns, Telegram bot architecture, and rooted Android engineering.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 sm:flex-initial">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="blog-search" type="search" placeholder="Search articles..." class="w-full sm:w-56 pl-9 pr-3.5 py-2 rounded-xl text-sm glass-card focus:outline-none focus:border-sky-500 text-slate-900 dark:text-slate-100 placeholder:text-slate-400" />
+            </div>
+            <button id="open-composer-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-lg shadow-emerald-500/20">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>Write Post</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Blog Category Pills -->
+        <div id="blog-filters" class="reveal flex flex-wrap gap-2 mb-8">
+          <button type="button" data-cat="All" class="blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-white transition-all">All Posts</button>
+          <button type="button" data-cat="AI Prompting" class="blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-emerald-400 transition-all">AI Prompting</button>
+          <button type="button" data-cat="Python Automation" class="blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-emerald-400 transition-all">Python Automation</button>
+          <button type="button" data-cat="Telegram Bots" class="blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-emerald-400 transition-all">Telegram Bots</button>
+          <button type="button" data-cat="Android Root" class="blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-emerald-400 transition-all">Android Root</button>
+        </div>
+
+        <div id="blog-grid" class="grid md:grid-cols-2 gap-6"></div>
+        <div id="blog-empty" class="hidden text-center py-12 glass-card rounded-2xl text-slate-500 dark:text-slate-400 text-sm">
+          No articles match your filter. Try clearing the search or switching categories.
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / HIRE ME SECTION -->
+    <section id="contact" class="py-16 sm:py-24 relative overflow-hidden">
+      <div class="aurora-orb w-80 h-80 bg-indigo-600 -bottom-24 -right-16"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/25">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 text-sky-500 text-xs font-mono font-semibold">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>Open for Software Work</span>
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Let's build your next project.</h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Need a custom Telegram bot, Python automation script, precision AI prompt workflow, Android utility, or clean website? Ping me directly on whichever platform you prefer.
+              </p>
+
+              <div class="space-y-3 pt-2">
+                <a href="https://t.me/waguri_paglu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 transition-all group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center">
+                      <i data-lucide="send" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">Telegram</div>
+                      <div class="font-mono text-sm font-semibold">@waguri_paglu</div>
+                    </div>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <a href="https://wa.me/917016090107" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 transition-all group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center">
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">WhatsApp</div>
+                      <div class="font-mono text-sm font-semibold">+91 70160 90107</div>
+                    </div>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <a href="https://instagram.com/_ur_yashu_" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/25 transition-all group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center">
+                      <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">Instagram</div>
+                      <div class="font-mono text-sm font-semibold">@_ur_yashu_</div>
+                    </div>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Brief Launcher -->
+            <div class="lg:col-span-7 bg-slate-100/80 dark:bg-slate-900/70 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="text-sm font-display font-bold">Quick Project Brief Launcher</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Pick what you need and type a quick note—it pre-fills your WhatsApp or Telegram message instantly.</p>
+
+              <div class="flex flex-wrap gap-2" id="service-chips">
+                <button type="button" data-service="Telegram Bot" class="svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition-all">Telegram Bot</button>
+                <button type="button" data-service="Python Automation" class="svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all">Python Automation</button>
+                <button type="button" data-service="AI Prompt Workflow" class="svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all">AI Prompt Workflow</button>
+                <button type="button" data-service="Android / Web App" class="svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all">Android / Web App</button>
+              </div>
+
+              <div>
+                <label for="brief-input" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Project details</label>
+                <textarea id="brief-input" rows="3" placeholder="e.g., I need a Telegram bot that monitors a feed and sends formatted alerts..." class="w-full rounded-xl p-3 text-sm bg-white dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-sky-500 text-slate-900 dark:text-slate-100"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a id="send-whatsapp-btn" href="https://wa.me/917016090107" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold transition-colors">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Send on WhatsApp</span>
+                </a>
+                <a id="send-telegram-btn" href="https://t.me/waguri_paglu" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-semibold transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Open Telegram</span>
+                </a>
+                <button id="copy-brief-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-sky-500 hover:text-sky-400 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-slate-800/70 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>© <span id="year-now">2026</span> Yash Daive (<span class="font-mono text-sky-500">waguri-paglu</span>). Hosted on GitHub Pages.</div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/waguri-paglu" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+        <a href="https://t.me/waguri_paglu" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Telegram</a>
+        <a href="https://wa.me/917016090107" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp</a>
+        <a href="https://instagram.com/_ur_yashu_" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BLOG READER MODAL -->
+  <div id="reader-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="modal-panel w-full max-w-2xl max-h-[88vh] overflow-y-auto glass-card rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1122] border border-slate-200 dark:border-slate-700/80 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="reader-category" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-500 text-xs font-mono font-semibold"></span>
+          <span id="reader-meta" class="text-xs text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <button id="close-reader-btn" type="button" aria-label="Close article" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:border-rose-400 hover:text-rose-400 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <h3 id="reader-title" class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-4"></h3>
+      <div id="reader-body" class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <button id="copy-article-code-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-sky-500 hover:text-white text-xs font-semibold transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Snippet</span>
+        </button>
+        <a href="#contact" id="reader-hire-link" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-semibold hover:bg-sky-600 transition-colors">
+          <span>Build something like this</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG COMPOSER MODAL -->
+  <div id="composer-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="composer-heading">
+    <div class="modal-panel w-full max-w-lg glass-card rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#0c1122] border border-slate-200 dark:border-slate-700/80 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="composer-heading" class="font-display text-xl font-bold">Draft a New Blog Post</h3>
+        <button id="close-composer-btn" type="button" aria-label="Close composer" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:border-rose-400 hover:text-rose-400 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="composer-form" class="space-y-3.5">
+        <div>
+          <label for="post-title-in" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Title</label>
+          <input id="post-title-in" type="text" required placeholder="e.g., Building an Async Telegram Alert Bot in 50 Lines" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="post-cat-in" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Category</label>
+            <select id="post-cat-in" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-100 dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500">
+              <option value="AI Prompting">AI Prompting</option>
+              <option value="Python Automation">Python Automation</option>
+              <option value="Telegram Bots">Telegram Bots</option>
+              <option value="Android Root">Android Root</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-read-in" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Read Time</label>
+            <input id="post-read-in" type="text" value="4 min read" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-100 dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label for="post-summary-in" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Summary</label>
+          <input id="post-summary-in" type="text" required placeholder="Short one-line hook shown on the blog card..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="post-body-in" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Article Content</label>
+          <textarea id="post-body-in" rows="4" required placeholder="Write your post paragraphs here..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-[#070912] border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-composer-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 text-white">Publish Preview</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[90] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    // ============== DATA (VERIFIED FROM GITHUB) ==============
+    const PROJECTS = [
+      {
+        id: 'arrowroot',
+        name: 'ArrowRoot',
+        category: 'android',
+        stars: 2,
+        stack: ['Kotlin', 'C', 'CMake'],
+        summary: 'Kernel-level /dev/uinput & EVIOCGRAB hardware trackpad and mouse pointer engine for rooted Android (Magisk / KernelSU) with Material You UI.',
+        url: 'https://github.com/waguri-paglu/ArrowRoot',
+        accent: 'from-emerald-500 to-teal-400',
+        icon: 'mouse-pointer-click'
+      },
+      {
+        id: 'inkpulse',
+        name: 'InkPulse',
+        category: 'android',
+        stars: 1,
+        stack: ['Kotlin', 'Jetpack Compose', 'SQLite'],
+        summary: 'Offline-first native Android app built with Material 3 so creators can write long-form blogs and publish community content seamlessly.',
+        url: 'https://github.com/waguri-paglu/InkPulse',
+        accent: 'from-sky-500 to-indigo-500',
+        icon: 'book-open-text'
+      },
+      {
+        id: 'frostkeys',
+        name: 'FrostKeys',
+        category: 'android',
+        stars: 0,
+        stack: ['Kotlin', 'Java', 'C++'],
+        summary: 'Privacy-first fork of HeliBoard featuring frosted-glass background blur effects, Gemini AI writing tools, and Klipy GIF/sticker support.',
+        url: 'https://github.com/waguri-paglu/FrostKeys',
+        accent: 'from-cyan-400 to-blue-600',
+        icon: 'keyboard'
+      },
+      {
+        id: 'tablettile',
+        name: 'TabletTile',
+        category: 'android',
+        stars: 0,
+        stack: ['Android', 'Root', 'Quick Settings'],
+        summary: 'One-tap root Quick Settings tile that flips Android between standard phone DPI and a spacious tablet-style layout.',
+        url: 'https://github.com/waguri-paglu/TabletTile',
+        accent: 'from-violet-500 to-purple-600',
+        icon: 'tablet'
+      },
+      {
+        id: 'strata-helpers',
+        name: 'strata-helpers',
+        category: 'automation',
+        stars: 0,
+        stack: ['Python', 'GitHub Actions', 'Kaggle GPU'],
+        summary: 'Python helper toolkit and automated workflow scripts engineered for fast experimentation on Kaggle GPU environments.',
+        url: 'https://github.com/waguri-paglu/strata-helpers',
+        accent: 'from-amber-400 to-orange-500',
+        icon: 'terminal'
+      },
+      {
+        id: 'atharv-mod-releases',
+        name: 'atharv-mod-releases',
+        category: 'web',
+        stars: 1,
+        stack: ['Android APK', 'Static CDN'],
+        summary: 'Public APK release hub and versioned changelogs for the Atharv Mod Android companion, paired with static CDN assets in atharv-mod-pyqs.',
+        url: 'https://github.com/waguri-paglu/atharv-mod-releases',
+        accent: 'from-pink-500 to-rose-500',
+        icon: 'package-check'
+      },
+      {
+        id: 'free-linux-vm',
+        name: 'Free-linux-vm',
+        category: 'automation',
+        stars: 0,
+        stack: ['Shell', 'Linux'],
+        summary: 'Lightweight shell setup script for provisioning a free Linux VM workspace on the fly.',
+        url: 'https://github.com/waguri-paglu/Free-linux-vm',
+        accent: 'from-slate-500 to-zinc-600',
+        icon: 'server'
+      },
+      {
+        id: 'portfolio',
+        name: 'waguri-paglu.github.io',
+        category: 'web',
+        stars: 0,
+        stack: ['HTML5', 'Tailwind', 'JavaScript'],
+        summary: 'This interactive developer portfolio and Blogger-style technical journal hosted directly on GitHub Pages.',
+        url: 'https://github.com/waguri-paglu/waguri-paglu.github.io',
+        accent: 'from-sky-400 to-emerald-400',
+        icon: 'globe'
+      }
+    ];
+
+    const TECH_ROW_1 = [
+      'Python', 'Kotlin', 'C', 'C++', 'Java', 'JavaScript', 'HTML5', 'CSS3', 'Shell / Bash', 'SQL', 'CMake'
+    ];
+    const TECH_ROW_2 = [
+      'Prompt Engineering', 'Google Gemini', 'Telegram Bot API', 'Jetpack Compose', 'Material 3', 'Android SDK', 'Magisk / KernelSU', 'SQLite', 'Firebase', 'GitHub Actions', 'GitHub Pages'
+    ];
+
+    const TERMINAL_SNIPPETS = {
+      prompt: {
+        status: 'schema validated · 99.4% consistency',
+        code: `{
+  "role": "deterministic_automation_agent",
+  "input": "raw_feed_items[]",
+  "constraints": [
+    "strict_json_only",
+    "zero_hallucinated_urls",
+    "token_budget <= 800"
+  ],
+  "pipeline": ["extract", "verify", "format_md"]
+}`
+      },
+      python: {
+        status: 'telegram webhook active · 42ms latency',
+        code: `async def handle_alert(update, context):
+    payload = await fetch_and_clean(FEED_URL)
+    digest = build_ai_summary(payload, schema=ALERT_SCHEMA)
+    await update.effective_chat.send_message(
+        text=digest,
+        parse_mode="HTML",
+        disable_web_page_preview=True
+    )`
+      },
+      android: {
+        status: '/dev/uinput attached · EVIOCGRAB locked',
+        code: `// ArrowRoot kernel-level pointer injection
+struct input_event ev = {0};
+ev.type  = EV_REL;
+ev.code  = REL_X;
+ev.value = (int)(dx * sensitivity_curve);
+write(uinput_fd, &ev, sizeof(ev));
+emit_syn_report(uinput_fd);`
+      }
+    };
+
+    let BLOG_POSTS = [
+      {
+        id: 'post-prompt-pipelines',
+        title: 'Designing Deterministic AI Prompt Pipelines That Never Break Your Parser',
+        category: 'AI Prompting',
+        date: 'Dec 2026',
+        readTime: '4 min read',
+        summary: 'How I structure system prompts, strict JSON schemas, and verification gates so LLM outputs plug straight into Python scripts.',
+        paragraphs: [
+          'Most prompt failures happen because instructions are written like casual conversation instead of a contract. When an LLM feeds a downstream Python script or Telegram bot, even one stray markdown fence can break automation.',
+          'My rule is simple: separate role, hard constraints, input boundaries, and output schema into explicit blocks. Always define fallback values for missing fields so the model never invents data to satisfy a key.',
+          'Pair the prompt with a lightweight Python validator that checks required keys and retries once with the exact validation error. That single pattern turns flaky prompts into reliable production pipelines.'
+        ],
+        snippet: `SYSTEM_PROMPT = """
+Return ONLY valid JSON matching:
+{"title": str, "tags": list[str], "priority": "high"|"normal"}
+If a field is missing in source text, set it to null. Never invent values.
+"""`
+      },
+      {
+        id: 'post-telegram-bots',
+        title: 'Shipping Fast, Resilient Telegram Bots With Python & Async Workers',
+        category: 'Telegram Bots',
+        date: 'Dec 2026',
+        readTime: '5 min read',
+        summary: 'Patterns for building responsive Telegram utility bots with rate-limit guards, clean command routing, and zero-downtime restarts.',
+        paragraphs: [
+          'A great Telegram bot feels instantaneous. Users should never stare at a frozen chat while your script scrapes a page, hits an LLM endpoint, or converts a file.',
+          'Send an immediate status message or typing action, run blocking I/O in async tasks, and edit the status message in place once the result is ready. Always wrap external API calls with explicit timeouts and clean user-facing errors.',
+          'Keeping configuration in environment variables and logging structured events makes it effortless to deploy on any lightweight Linux VM or container.'
+        ],
+        snippet: `await context.bot.send_chat_action(chat_id=cid, action="typing")
+result = await asyncio.wait_for(run_pipeline(query), timeout=15)
+await update.message.reply_html(f"<b>Done:</b> {result}")`
+      },
+      {
+        id: 'post-python-automation',
+        title: 'Zero-Bloat Python Automation: Turning Repetitive Tasks Into One-Command Scripts',
+        category: 'Python Automation',
+        date: 'Nov 2026',
+        readTime: '3 min read',
+        summary: 'Why standard-library-first Python scripts plus GitHub Actions beat heavy orchestration frameworks for solo builders.',
+        paragraphs: [
+          'Before installing five heavy packages, check what Python already gives you: urllib/requests, json, pathlib, concurrent.futures, and sqlite3 cover 90% of real-world automation jobs.',
+          'When you pair a clean, idempotent Python script with a scheduled GitHub Actions workflow, you get free cloud execution, versioned logs, and automatic commits—zero server maintenance required.',
+          'Write every script so running it twice produces the exact same clean state. Idempotency is what lets you automate with confidence.'
+        ],
+        snippet: `from pathlib import Path
+import json
+
+def save_atomic(path: Path, data: dict):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    tmp.replace(path)`
+      },
+      {
+        id: 'post-arrowroot-uinput',
+        title: 'Inside ArrowRoot: Building a Kernel-Level Trackpad on Rooted Android',
+        category: 'Android Root',
+        date: 'Nov 2026',
+        readTime: '6 min read',
+        summary: 'How ArrowRoot combines Linux /dev/uinput, EVIOCGRAB, and a Kotlin Material You interface for zero-lag pointer control.',
+        paragraphs: [
+          'Software-only overlay cursors on Android always feel slightly disconnected because they fight the framework input pipeline. Going straight to Linux /dev/uinput lets the kernel treat your touch surface like a real hardware mouse.',
+          'In ArrowRoot, a lightweight C native binary grabs raw touch events via EVIOCGRAB, applies smooth acceleration curves, and emits clean relative pointer and click events back into Android.',
+          'On top of that native engine sits a clean Kotlin Material You UI for sensitivity tuning, gesture mapping, and Magisk/KernelSU integration.'
+        ],
+        snippet: `ioctl(fd, UI_SET_EVBIT, EV_KEY);
+ioctl(fd, UI_SET_KEYBIT, BTN_LEFT);
+ioctl(fd, UI_SET_EVBIT, EV_REL);
+ioctl(fd, UI_SET_RELBIT, REL_X);
+ioctl(fd, UI_SET_RELBIT, REL_Y);`
+      }
+    ];
+
+    // ============== STATE ==============
+    let activeProjectFilter = 'all';
+    let activeBlogCat = 'All';
+    let blogSearchQuery = '';
+    let selectedService = 'Telegram Bot';
+    let currentArticleSnippet = '';
+
+    // ============== THEME ==============
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+      } else {
+        root.classList.add('dark');
+      }
+      try { localStorage.setItem('yd_theme', mode); } catch (_) {}
+    }
+
+    (function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('yd_theme') || 'dark'; } catch (_) {}
+      applyTheme(saved);
+    })();
+
+    // ============== TOAST & CLIPBOARD ==============
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-msg');
+      label.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || 'Copied to clipboard!'))
+          .catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label || 'Copied to clipboard!'); }
+      catch (_) { showToast('Copy failed — select manually'); }
+      document.body.removeChild(ta);
+    }
+
+    // ============== PARTICLE CONSTELLATION CANVAS ==============
+    function initCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999 };
+      let rafId = null;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(62, Math.max(24, Math.floor((w * h) / 24000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 0.9
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        const dotColor = isDark ? 'rgba(56, 189, 248, 0.55)' : 'rgba(14, 116, 144, 0.35)';
+        const lineRgb = isDark ? '129, 140, 248' : '56, 189, 248';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          const dxm = p.x - mouse.x;
+          const dym = p.y - mouse.y;
+          const dm = Math.hypot(dxm, dym);
+          if (dm < 120 && dm > 1) {
+            p.x += (dxm / dm) * 0.9;
+            p.y += (dym / dm) * 0.9;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * (isDark ? 0.22 : 0.14);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+        rafId = requestAnimationFrame(draw);
+      }
+
+      resize();
+      if (rafId) cancelAnimationFrame(rafId);
+      draw();
+    }
+
+    // ============== TYPEWRITER ==============
+    function initTypewriter() {
+      const roles = [
+        'AI Prompt Engineer',
+        'Python Automation Architect',
+        'Telegram Bot Developer',
+        'Android Root & Kotlin Builder'
+      ];
+      const el = document.getElementById('typewriter-text');
+      let roleIdx = 0, charIdx = roles[0].length, deleting = true;
+
+      function tick() {
+        const current = roles[roleIdx];
+        if (deleting) {
+          charIdx--;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tick, 320);
+            return;
+          }
+          setTimeout(tick, 38);
+        } else {
+          charIdx++;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1850);
+            return;
+          }
+          setTimeout(tick, 68);
+        }
+      }
+      setTimeout(tick, 1800);
+    }
+
+    // ============== INTERACTIVE TERMINAL ==============
+    let activeTerminalKey = 'prompt';
+    function renderTerminal(key) {
+      activeTerminalKey = key;
+      const item = TERMINAL_SNIPPETS[key];
+      const codeEl = document.getElementById('terminal-code');
+      const statusEl = document.getElementById('terminal-status');
+      codeEl.textContent = item.code;
+      statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span>${item.status}`;
+
+      document.querySelectorAll('.term-tab').forEach(btn => {
+        const active = btn.dataset.tab === key;
+        btn.className = active
+          ? 'term-tab px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-600 dark:text-sky-300 font-semibold transition-colors'
+          : 'term-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors';
+      });
+    }
+
+    // ============== 3D TILT + SPOTLIGHT ==============
+    function attachCardEffects(container) {
+      const cards = (container || document).querySelectorAll('.tilt-card, .glass-card');
+      cards.forEach(card => {
+        if (card.dataset.fxBound) return;
+        card.dataset.fxBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          if (card.classList.contains('tilt-card') && window.innerWidth >= 768) {
+            const rx = ((y / r.height) - 0.5) * -7;
+            const ry = ((x / r.width) - 0.5) * 7;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          }
+        });
+        card.addEventListener('mouseleave', () => {
+          if (card.classList.contains('tilt-card')) {
+            card.style.transform = '';
+          }
+        });
+      });
+    }
+
+    // ============== RENDER PROJECTS ==============
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeProjectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === activeProjectFilter);
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="tilt-card glass-card rounded-2xl p-6 flex flex-col justify-between group" style="animation: fadeInUp 0.45s ease ${idx * 55}ms both;">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.accent} text-white flex items-center justify-center shadow-lg">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                ${p.stars > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[11px] font-mono font-semibold"><i data-lucide="star" class="w-3 h-3"></i>${p.stars}</span>` : ''}
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.name} on GitHub" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:border-sky-500 hover:text-sky-400 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-sky-400 transition-colors">${p.name}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 flex flex-wrap gap-1.5">
+            ${p.stack.map(s => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-200/70 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">${s}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      attachCardEffects(grid);
+    }
+
+    // ============== RENDER TECH MARQUEE ==============
+    function renderMarquee() {
+      const makePills = (arr, accentClass) => [...arr, ...arr].map(item => `
+        <span class="px-4 py-2 rounded-xl glass-card font-mono text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full ${accentClass}"></span>
+          ${item}
+        </span>
+      `).join('');
+
+      document.getElementById('marquee-row-1').innerHTML = makePills(TECH_ROW_1, 'bg-sky-400');
+      document.getElementById('marquee-row-2').innerHTML = makePills(TECH_ROW_2, 'bg-purple-400');
+    }
+
+    // ============== RENDER BLOG ==============
+    function renderBlog() {
+      const grid = document.getElementById('blog-grid');
+      const empty = document.getElementById('blog-empty');
+      const q = blogSearchQuery.trim().toLowerCase();
+
+      const filtered = BLOG_POSTS.filter(post => {
+        const catOk = activeBlogCat === 'All' || post.category === activeBlogCat;
+        const qOk = !q || post.title.toLowerCase().includes(q) || post.summary.toLowerCase().includes(q) || post.category.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(post => `
+        <article data-post-id="${post.id}" class="blog-card tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-500 font-mono font-semibold">${post.category}</span>
+              <span class="text-slate-500 dark:text-slate-400 font-mono">${post.date} · ${post.readTime}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2.5 group-hover:text-sky-400 transition-colors leading-snug">${post.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${post.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/70 flex items-center justify-between text-xs font-semibold text-sky-500">
+            <span>Read full article</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      attachCardEffects(grid);
+
+      grid.querySelectorAll('.blog-card').forEach(card => {
+        card.addEventListener('click', () => openReader(card.dataset.postId));
+      });
+    }
+
+    function openReader(postId) {
+      const post = BLOG_POSTS.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('reader-category').textContent = post.category;
+      document.getElementById('reader-meta').textContent = `${post.date} · ${post.readTime}`;
+      document.getElementById('reader-title').textContent = post.title;
+      currentArticleSnippet = post.snippet || '';
+
+      const bodyHtml = post.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('') +
+        (post.snippet ? `<pre class="mt-4 p-4 rounded-2xl bg-[#070912] text-sky-200 font-mono text-xs overflow-x-auto border border-slate-800"><code>${escapeHtml(post.snippet)}</code></pre>` : '');
+      document.getElementById('reader-body').innerHTML = bodyHtml;
+
+      const copyBtn = document.getElementById('copy-article-code-btn');
+      copyBtn.style.display = post.snippet ? 'inline-flex' : 'none';
+
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function closeReader() {
+      document.getElementById('reader-modal').classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ============== CONTACT BRIEF BUILDER ==============
+    function updateBriefLinks() {
+      const note = document.getElementById('brief-input').value.trim();
+      const msg = `Hey Yash! I'm interested in a ${selectedService} project.${note ? ' Details: ' + note : ''}`;
+      document.getElementById('send-whatsapp-btn').href = `https://wa.me/917016090107?text=${encodeURIComponent(msg)}`;
+      document.getElementById('send-telegram-btn').href = `https://t.me/waguri_paglu?text=${encodeURIComponent(msg)}`;
+      return msg;
+    }
+
+    // ============== SCROLL REVEAL & COUNTERS ==============
+    function initScrollObservers() {
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${pct})`;
+      }, { passive: true });
+
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10) || 0;
+          const start = performance.now();
+          const dur = 1100;
+          function step(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased);
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+          counterObs.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+
+      document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+    }
+
+    // ============== INIT ==============
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-now').textContent = new Date().getFullYear();
+      if (window.lucide) lucide.createIcons();
+
+      initCanvas();
+      initTypewriter();
+      renderTerminal('prompt');
+      renderProjects();
+      renderMarquee();
+      renderBlog();
+      initScrollObservers();
+      attachCardEffects(document);
+      updateBriefLinks();
+
+      // Theme toggle
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+        showToast(isDark ? 'Switched to Light Mode' : 'Switched to Dark Mode');
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Terminal tabs & copy
+      document.querySelectorAll('.term-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderTerminal(btn.dataset.tab));
+      });
+      document.getElementById('copy-terminal-btn').addEventListener('click', () => {
+        copyText(TERMINAL_SNIPPETS[activeTerminalKey].code, 'Snippet copied!');
+      });
+
+      // Project filters
+      document.querySelectorAll('.proj-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProjectFilter = btn.dataset.filter;
+          document.querySelectorAll('.proj-filter').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-md shadow-sky-500/25 transition-all'
+              : 'proj-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-sky-400 transition-all';
+          });
+          renderProjects();
+        });
+      });
+
+      // Blog filters & search
+      document.querySelectorAll('.blog-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBlogCat = btn.dataset.cat;
+          document.querySelectorAll('.blog-filter').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-white transition-all'
+              : 'blog-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:text-emerald-400 transition-all';
+          });
+          renderBlog();
+        });
+      });
+      document.getElementById('blog-search').addEventListener('input', (e) => {
+        blogSearchQuery = e.target.value;
+        renderBlog();
+      });
+
+      // Reader modal controls
+      document.getElementById('close-reader-btn').addEventListener('click', closeReader);
+      document.getElementById('reader-hire-link').addEventListener('click', closeReader);
+      document.getElementById('reader-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'reader-modal') closeReader();
+      });
+      document.getElementById('copy-article-code-btn').addEventListener('click', () => {
+        if (currentArticleSnippet) copyText(currentArticleSnippet, 'Code snippet copied!');
+      });
+
+      // Composer modal controls
+      const composerModal = document.getElementById('composer-modal');
+      const closeComposer = () => composerModal.classList.remove('open');
+      document.getElementById('open-composer-btn').addEventListener('click', () => composerModal.classList.add('open'));
+      document.getElementById('close-composer-btn').addEventListener('click', closeComposer);
+      document.getElementById('cancel-composer-btn').addEventListener('click', closeComposer);
+      composerModal.addEventListener('click', (e) => {
+        if (e.target === composerModal) closeComposer();
+      });
+
+      document.getElementById('composer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('post-title-in').value.trim();
+        const category = document.getElementById('post-cat-in').value;
+        const readTime = document.getElementById('post-read-in').value.trim() || '3 min read';
+        const summary = document.getElementById('post-summary-in').value.trim();
+        const rawBody = document.getElementById('post-body-in').value.trim();
+        if (!title || !summary || !rawBody) return;
+
+        const newPost = {
+          id: 'post-' + Date.now(),
+          title,
+          category,
+          date: 'Just now',
+          readTime,
+          summary,
+          paragraphs: rawBody.split(/\n+/).filter(Boolean),
+          snippet: ''
+        };
+        BLOG_POSTS = [newPost, ...BLOG_POSTS];
+        activeBlogCat = 'All';
+        blogSearchQuery = '';
+        document.getElementById('blog-search').value = '';
+        renderBlog();
+        e.target.reset();
+        closeComposer();
+        showToast('Draft post added to preview!');
+      });
+
+      // Contact service chips
+      document.querySelectorAll('.svc-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          selectedService = chip.dataset.service;
+          document.querySelectorAll('.svc-chip').forEach(c => {
+            const on = c === chip;
+            c.className = on
+              ? 'svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition-all'
+              : 'svc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all';
+          });
+          updateBriefLinks();
+        });
+      });
+      document.getElementById('brief-input').addEventListener('input', updateBriefLinks);
+      document.getElementById('copy-brief-btn').addEventListener('click', () => {
+        copyText(updateBriefLinks(), 'Project brief copied!');
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeReader();
+          closeComposer();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
