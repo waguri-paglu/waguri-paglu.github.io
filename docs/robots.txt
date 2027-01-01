@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waguri-paglu.github.io/sitemap.xml

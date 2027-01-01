@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIS Mod — Official APK Download | Yash Daive (waguri-paglu)</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <meta name="description" content="Download AIS Mod APK for Android 8.0+ by Yash Daive (waguri-paglu). Independent student study companion featuring 213 JEE Main &amp; Advanced PYQ papers, CBT mock drills, fuzzy study material search, and offline PDF/JSON reading." />
+  <meta name="keywords" content="AIS Mod, AIS Mod APK, AIS Mod download, waguri-paglu, Yash Daive, JEE PYQ vault app, CPT PPT solutions, CBT mock drill Android" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#070912" />
+  <!-- Google Search Console: paste your verification tag from search.google.com/search-console below -->
+  <!-- <meta name="google-site-verification" content="PASTE_YOUR_GSC_TOKEN_HERE" /> -->
+
+  <link rel="canonical" href="https://waguri-paglu.github.io/ais-mod/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIS Mod — Official APK Download | waguri-paglu" />
+  <meta property="og:description" content="Independent student study companion with 213 JEE PYQ papers, CPT/PPT solutions, CBT mock drills, fuzzy material search, and SHA-256 verified APK releases." />
+  <meta property="og:url" content="https://waguri-paglu.github.io/ais-mod/" />
+  <meta property="og:image" content="https://waguri-paglu.github.io/ais-mod/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AIS Mod — APK Download" />
+  <meta name="twitter:description" content="Latest signed AIS Mod APK with SHA-256 verification and changelogs." />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AIS Mod",
+    "alternateName": "Atharv Mod",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "EducationalApplication",
+    "softwareVersion": "1.6.7",
+    "author": {
+      "@type": "Person",
+      "name": "Yash Daive",
+      "url": "https://waguri-paglu.github.io/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://waguri-paglu.github.io/ais-mod/",
+    "downloadUrl": "https://github.com/waguri-paglu/ais-mod-releases/releases/latest",
+    "description": "Independent Android student study companion with 213 JEE Main and Advanced PYQ papers, institute paper solutions, CBT mock drills, fuzzy study material search, and exam analytics."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I install AIS Mod APK on Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tap Download Latest APK, open the downloaded file from your notifications or Downloads folder, allow Install unknown apps if prompted, and tap Install."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AIS Mod free and safe to verify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AIS Mod is free, ad-free, has no analytics trackers, and publishes SHA-256 checksums for every APK release."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AIS Mod an official school app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AIS Mod is an independent, non-commercial student companion app and is not officially affiliated with or endorsed by any school, coaching institute, or exam authority."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-base: #070912;
+      --bg-elevated: rgba(15, 20, 36, 0.74);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --accent-1: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #10b981;
+    }
+
+    html:not(.dark) {
+      --bg-base: #f8fafc;
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #10b981);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.26;
+      pointer-events: none;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      animation-duration: 21s;
+      animation-delay: -5s;
+    }
+    .aurora-orb-3 {
+      animation-duration: 18s;
+      animation-delay: -9s;
+    }
+    html:not(.dark) .aurora-orb {
+      opacity: 0.14;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(32px, -24px) scale(1.1); }
+      100% { transform: translate(-22px, 20px) scale(0.95); }
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #34d399 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.15), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 20px 45px -18px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s ease;
+    }
+    .btn-glow:hover::after {
+      left: 140%;
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(56, 189, 248, 0.55);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(4px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    @keyframes pingSlow {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pingSlow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .gradient-text, .pulse-ring {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yd_theme') || 'dark';
+        if (saved === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Particle Constellation Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60 dark:opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Navbar (identical to homepage + contextual AIS Mod controls) -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/75 dark:bg-[#070912]/75 border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-xl p-[2px] bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-400 shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform overflow-hidden">
+            <img src="https://github.com/waguri-paglu.png" alt="Yash Daive" class="w-full h-full rounded-[10px] object-cover bg-slate-900" loading="eager" />
+          </div>
+          <div class="leading-tight hidden sm:block">
+            <div class="font-display font-bold text-sm tracking-tight">Yash Daive</div>
+            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">@waguri-paglu</div>
+          </div>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700 font-mono text-sm hidden sm:inline">/</span>
+        <a href="#top" class="flex items-center gap-2 min-w-0">
+          <img src="./icon.png" alt="AIS Mod" class="w-7 h-7 rounded-lg shrink-0 shadow-sm" />
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight truncate">AIS Mod</span>
+        </a>
+      </div>
+
+      <!-- Consistent Homepage Navigation Buttons + active AIS Mod tab -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Primary">
+        <a href="../#services" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap">Services</a>
+        <a href="../#projects" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap">Projects</a>
+        <a href="../#stack" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap">Stack</a>
+        <a href="../#blog" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap">Blog</a>
+        <a href="./" aria-current="page" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300 font-semibold whitespace-nowrap">AIS Mod</a>
+        <a href="../#contact" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-400 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a id="download-nav" href="https://github.com/waguri-paglu/ais-mod-releases/releases/download/v1.6.7/AtharvMod-v1.6.7-debug.apk" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs sm:text-sm font-semibold btn-glow whitespace-nowrap">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download APK</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contextual AIS Mod section bar (shown only on /ais-mod/) -->
+    <div class="border-t border-slate-200/60 dark:border-slate-800/60 bg-slate-50/70 dark:bg-[#090d1b]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4 overflow-x-auto text-xs font-mono">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-slate-400 dark:text-slate-500 hidden sm:inline mr-1">On this page:</span>
+          <a href="#release" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-sky-500/10 transition-colors whitespace-nowrap">Release</a>
+          <a href="#features" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-sky-500/10 transition-colors whitespace-nowrap">Features</a>
+          <a href="#install" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-sky-500/10 transition-colors whitespace-nowrap">Install</a>
+          <a href="#faq" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-sky-500 hover:bg-sky-500/10 transition-colors whitespace-nowrap">FAQ</a>
+        </div>
+        <a href="https://github.com/waguri-paglu/ais-mod-releases/issues" target="_blank" rel="noopener noreferrer" class="text-slate-500 dark:text-slate-400 hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0">Issues &amp; Takedowns ↗</a>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer (same homepage links + AIS Mod page links) -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070912]/95 px-4 py-3 space-y-1">
+      <a href="../#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Services</a>
+      <a href="../#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+      <a href="../#stack" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Stack</a>
+      <a href="../#blog" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Blog</a>
+      <a href="./" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold bg-sky-500/15 text-sky-500">AIS Mod (Current)</a>
+      <a href="../#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-sky-500">Contact / Hire Me</a>
+      <div class="pt-2 mt-2 border-t border-slate-200/70 dark:border-slate-800/70 grid grid-cols-2 gap-1.5 text-xs font-mono">
+        <a href="#release" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/70 text-center">Release</a>
+        <a href="#features" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/70 text-center">Features</a>
+        <a href="#install" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/70 text-center">Install</a>
+        <a href="#faq" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/70 text-center">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="release" class="relative overflow-hidden bg-grid-pattern pt-10 pb-14 sm:pt-16 sm:pb-20 scroll-mt-28">
+      <div class="aurora-orb w-72 h-72 sm:w-80 sm:h-80 bg-sky-500 -top-20 -left-20"></div>
+      <div class="aurora-orb aurora-orb-2 w-80 h-80 sm:w-96 sm:h-96 bg-purple-600 top-10 right-0"></div>
+      <div class="aurora-orb aurora-orb-3 w-64 h-64 sm:w-72 sm:h-72 bg-emerald-500 bottom-0 left-1/3"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left: Brand + Headline + Primary Actions + Stats -->
+          <div class="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="../" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-sky-400">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Portfolio</span>
+              </a>
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span id="latest-pill">Latest: v1.6.7 · Android 8.0+</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl p-[2px] bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-500 shadow-xl shadow-sky-500/20 shrink-0">
+                <img src="./icon.png" alt="AIS Mod emblem" class="w-full h-full rounded-[14px] object-cover bg-[#0a0a14]" />
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-mono uppercase tracking-widest text-sky-500">Project Release Hub</div>
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06]">
+                  Download <span class="gradient-text">AIS Mod</span>
+                </h1>
+              </div>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+              An independent, zero-WebView Android study companion built by <strong class="text-slate-900 dark:text-white font-semibold">Yash Daive</strong> — packing <span class="font-mono text-sky-500">213</span> JEE PYQ papers, institute paper solutions, smart CBT mock drills, fuzzy study material search, and offline PDF/JSON reading into one clean APK.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+              <a id="download-primary" href="https://github.com/waguri-paglu/ais-mod-releases/releases/download/v1.6.7/AtharvMod-v1.6.7-debug.apk" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white font-semibold text-sm btn-glow">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span id="download-primary-label">Download Latest APK (v1.6.7)</span>
+              </a>
+              <div class="flex items-center gap-2.5">
+                <a href="https://github.com/waguri-paglu/ais-mod-releases/releases" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl glass-card font-semibold text-sm hover:text-sky-400">
+                  <i data-lucide="history" class="w-4 h-4"></i>
+                  <span>All Releases</span>
+                </a>
+                <a href="https://github.com/waguri-paglu/ais-mod-releases/issues" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl glass-card font-semibold text-sm hover:text-sky-400">
+                  <i data-lucide="flag" class="w-4 h-4"></i>
+                  <span>Report Issue</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>Free &amp; Ad-Free</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="cpu" class="w-3.5 h-3.5 text-sky-500"></i>Zero-WebView Native</span>
+              <span class="inline-flex items-center gap-1.5 break-all"><i data-lucide="package" class="w-3.5 h-3.5 text-purple-400"></i><span id="apk-name">AtharvMod-v1.6.7-debug.apk</span></span>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-sky-500 dark:text-sky-400">213</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">PYQ Papers</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-purple-500 dark:text-purple-400">18,123</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Questions</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-500 dark:text-emerald-400">747+</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Library Files</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 text-center">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-500 dark:text-cyan-400">4,511</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">SVG Diagrams</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Signature Portfolio Terminal Release Inspector -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-sky-950/30 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-100/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                </div>
+                <div class="flex items-center gap-1 text-[11px] font-mono overflow-x-auto">
+                  <button type="button" data-tab="release" class="term-tab px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-600 dark:text-sky-300 font-semibold transition-colors whitespace-nowrap">release.json</button>
+                  <button type="button" data-tab="notes" class="term-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors whitespace-nowrap">changelog.md</button>
+                  <button type="button" data-tab="verify" class="term-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors whitespace-nowrap">verify.sh</button>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 bg-[#0b1020] text-slate-200 flex flex-col justify-between min-h-[290px]">
+                <pre id="terminal-code" class="font-mono text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] max-h-[240px] overflow-y-auto pr-1"></pre>
+
+                <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-3">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                    <span id="terminal-status" class="flex items-center gap-1.5 text-emerald-400 min-w-0 truncate">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                      <span class="truncate">sha-256 verified · v1.6.7</span>
+                    </span>
+                    <button id="copy-terminal-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors shrink-0">
+                      <i data-lucide="copy" class="w-3 h-3"></i>
+                      <span id="copy-terminal-label">Copy</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <a id="download-card" href="https://github.com/waguri-paglu/ais-mod-releases/releases/download/v1.6.7/AtharvMod-v1.6.7-debug.apk" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition-colors">
+                      <i data-lucide="download" class="w-4 h-4"></i>
+                      <span id="release-meta-btn">Direct APK · v1.6.7</span>
+                    </a>
+                    <button id="copy-sha-btn" type="button" title="Copy SHA-256 checksum" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors shrink-0">
+                      <i data-lucide="fingerprint" class="w-4 h-4 text-emerald-400"></i>
+                      <span>SHA</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 scroll-mt-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal max-w-2xl mb-10 sm:mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-500 mb-2">Built For Speed &amp; Clarity</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Everything In One Clean APK</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2.5 text-sm sm:text-base">
+            Engineered with Kotlin, Jetpack Compose, native JLatexMath, and synchronous AndroidSVG — zero bloated WebViews, zero ads, and offline-ready caching.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center mb-4">
+                <i data-lucide="library" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">JEE PYQ Vault</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                173 JEE Main (2002–2025) &amp; 40 JEE Advanced (2007–2026) papers with inline vector SVG diagrams, Class 11 sub-topic tags, and BONUS question scoring.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-sky-500">
+              18,123 Qs · 4,511 SVGs
+            </div>
+          </article>
+
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between" style="transition-delay: 60ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center mb-4">
+                <i data-lucide="timer" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Smart CBT Mock Drills</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Next CPT/PPT Prep, Full Syllabus mocks, Whole JEE Papers, and Custom Mock Drills with separate Physics, Chemistry &amp; Maths search boxes.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-purple-400">
+              6 Modes · Cloud Stats
+            </div>
+          </article>
+
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between" style="transition-delay: 120ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4">
+                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Institute Paper Solutions</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                CPT, MCPT, and PPT solutions where verified <code>.json</code> answer keys override faulty notice keys and flag mismatches with amber warnings.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-emerald-400">
+              22 Papers · Answer Override
+            </div>
+          </article>
+
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-4">
+                <i data-lucide="search" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Fuzzy Material Search</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Symbol-agnostic, typo-tolerant search across recursive Drive folders (<code>HC</code> = <code>H.C.</code> = <code>hc</code>) with instant jumps to Results &amp; PYQs.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-cyan-400">
+              747+ Files · 71 Subfolders
+            </div>
+          </article>
+
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between" style="transition-delay: 60ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-4">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Exam Analytics &amp; Mistakes</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Competitive and board exam breakdowns, toppers leaderboard, OMR review, What-If score simulator, and automatic Mistake Notebook sync.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-indigo-400">
+              Trends · What-If · OMR
+            </div>
+          </article>
+
+          <article class="reveal tilt-card glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between" style="transition-delay: 120ms;">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg mb-2">Liquid Glass &amp; Offline</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Adaptive Monet light/dark glass UI, offline caching for JSON assignments and PYQ papers, and SHA-256 verified updates signed permanently from v1.7+.
+              </p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 text-xs font-mono text-rose-400">
+              Material 3 · SHA-256 OTA
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL GUIDE -->
+    <section id="install" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slate-900/30 scroll-mt-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal max-w-2xl mb-10">
+          <div class="text-xs font-mono uppercase tracking-widest text-purple-500 mb-2">Quick Setup</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Install In Under A Minute</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2.5 text-sm sm:text-base">Android 8.0 or newer. Always verify you are downloading from <code>waguri-paglu/ais-mod-releases</code>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="reveal glass-card rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-500 font-mono font-bold text-xs flex items-center justify-center mb-3.5">01</div>
+            <h3 class="font-display font-bold text-base mb-1.5">Download APK</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Tap <strong>Download Latest APK</strong> at the top to grab the release directly from GitHub.</p>
+          </div>
+          <div class="reveal glass-card rounded-2xl p-5" style="transition-delay: 60ms;">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 font-mono font-bold text-xs flex items-center justify-center mb-3.5">02</div>
+            <h3 class="font-display font-bold text-base mb-1.5">Allow Unknown Apps</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Open the file from Downloads and allow <em>Install unknown apps</em> for your browser if prompted.</p>
+          </div>
+          <div class="reveal glass-card rounded-2xl p-5" style="transition-delay: 120ms;">
+            <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 font-mono font-bold text-xs flex items-center justify-center mb-3.5">03</div>
+            <h3 class="font-display font-bold text-base mb-1.5">Sign In Locally</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Enter your student username &amp; password. Tokens stay encrypted on your device using Android Keystore.</p>
+          </div>
+          <div class="reveal glass-card rounded-2xl p-5" style="transition-delay: 180ms;">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center mb-3.5">04</div>
+            <h3 class="font-display font-bold text-base mb-1.5">Verify Checksum</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Optional: run the snippet in <code>verify.sh</code> to confirm the APK's SHA-256 matches GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & DISCLAIMER -->
+    <section id="faq" class="py-14 sm:py-20 scroll-mt-28">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+        <div>
+          <div class="reveal mb-6">
+            <div class="text-xs font-mono uppercase tracking-widest text-emerald-500 mb-2">Common Questions</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">FAQ</h2>
+          </div>
+
+          <div class="space-y-3 reveal">
+            <details class="glass-card rounded-2xl px-5 py-4 group">
+              <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
+                <span>Is AIS Mod free and ad-free?</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Yes. AIS Mod is completely free, non-commercial, and contains zero ads or third-party analytics trackers.
+              </p>
+            </details>
+
+            <details class="glass-card rounded-2xl px-5 py-4 group">
+              <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
+                <span>Wrong username or password? How do I reset it?</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                The school only allows credential changes through its admin panel — there is no self-service password reset API. Contact your school to confirm your username or change your password.
+              </p>
+            </details>
+
+            <details class="glass-card rounded-2xl px-5 py-4 group">
+              <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
+                <span>Do I have to reinstall when upgrading from v1.6.x to v1.7+?</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Only once, because v1.7+ introduces the renamed <code>com.waguripaglu.aismod</code> package ID and permanent signing key. Every update after that installs cleanly in-place via the built-in updater.
+              </p>
+            </details>
+
+            <details class="glass-card rounded-2xl px-5 py-4 group">
+              <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
+                <span>How do I report a bug or request content removal?</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Use <strong>More → About → Report Issue</strong> inside the app (select <em>Content Removal</em> for takedowns), or open an issue directly on <a href="https://github.com/waguri-paglu/ais-mod-releases/issues" target="_blank" rel="noopener noreferrer" class="text-sky-500 hover:underline">GitHub Issues</a>.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-3xl p-5 sm:p-7 border border-amber-500/30 bg-amber-500/5">
+          <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-mono font-semibold uppercase tracking-wider mb-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            <span>Disclaimer &amp; Privacy</span>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
+            AIS Mod is an independent, non-commercial student companion app built solely for personal study organization and academic convenience. It is not officially affiliated with, endorsed by, or sponsored by any school, coaching institute, or exam authority (NTA / IIT / CBSE / GSEB).
+          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            External reference links indexed in the app are believed to be publicly available free educational resources. Rights holders can request removal anytime via <a href="https://github.com/waguri-paglu/ais-mod-releases/issues" target="_blank" rel="noopener noreferrer" class="text-sky-500 hover:underline font-medium">GitHub Issues</a> (category <strong>Content Removal</strong>).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (matches homepage) -->
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-slate-800/70 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+      <div>© <span id="year-now">2027</span> Yash Daive (<a href="../" class="font-mono text-sky-500 hover:underline">waguri-paglu</a>). Hosted on GitHub Pages.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="./" class="hover:text-sky-400 transition-colors">AIS Mod</a>
+        <a href="https://github.com/waguri-paglu" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+        <a href="https://t.me/waguri_paglu" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Telegram</a>
+        <a href="https://wa.me/917016090107" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp</a>
+        <a href="https://instagram.com/_ur_yashu_" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[90] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
