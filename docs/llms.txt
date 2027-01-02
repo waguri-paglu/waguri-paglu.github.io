@@ -1,0 +1,22 @@
+# Yash Daive (waguri-paglu / Waguri paglu)
+
+> Official portfolio and project index of **Yash Daive**, known online as **waguri-paglu** (also written **Waguri paglu** or `@waguri_paglu`).
+
+## Overview
+Yash Daive (`waguri-paglu`) is an independent developer specializing in AI prompt engineering, Python automation scripts, Telegram bots, and native Android apps & root utilities.
+
+- Portfolio: https://waguri-paglu.github.io/
+- AIS Mod Downloads: https://waguri-paglu.github.io/ais-mod/
+- GitHub: https://github.com/waguri-paglu
+- Telegram: https://t.me/waguri_paglu
+- Instagram: https://instagram.com/_ur_yashu_
+
+## Notable Projects
+- **AIS Mod** (https://waguri-paglu.github.io/ais-mod/ | https://github.com/waguri-paglu/ais-mod-releases): Independent Android study companion (Kotlin, Jetpack Compose, zero WebView) featuring 213 JEE Main & Advanced PYQ papers, CPT/PPT solutions, CBT mock drills, fuzzy material search, instant FCM push alerts, 2-way support tickets, and SHA-256 verified APK releases.
+- **Waguri Mirror Bot** (https://t.me/waguri_paglu_mirror_bot): Live Python Telegram mirror & utility bot.
+- **ArrowRoot** (https://github.com/waguri-paglu/ArrowRoot): Kernel-level `/dev/uinput` & `EVIOCGRAB` trackpad and mouse pointer engine for rooted Android (Kotlin, C, CMake).
+- **InkPulse** (https://github.com/waguri-paglu/InkPulse): Offline-first Material 3 native Android blogging app (Kotlin, Jetpack Compose, SQLite).
+- **FrostKeys** (https://github.com/waguri-paglu/FrostKeys): Privacy-first frosted-glass HeliBoard fork with Gemini AI writing tools (Kotlin, Java, C++).
+- **TabletTile** (https://github.com/waguri-paglu/TabletTile): One-tap root Quick Settings tile for switching Android DPI between phone and tablet layouts.
+- **strata-helpers** (https://github.com/waguri-paglu/strata-helpers): Python and GitHub Actions automation toolkit for Kaggle GPU environments.
+- **Free-linux-vm** (https://github.com/waguri-paglu/Free-linux-vm): Lightweight shell setup script for provisioning Linux VM workspaces.
